@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVENGERS: DOOMSDAY — Christmas Mission Summons</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #0d261a 0%, #050a07 70%, #000000 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #e6f4ea;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Cosmic Energy Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -20px;
+            background: #2ecc71;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #2ecc71, 0 0 20px #27ae60;
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-105vh) scale(0.2); opacity: 0; }
+        }
+
+        /* Main Card */
+        .card {
+            background: rgba(12, 24, 18, 0.88);
+            border: 2px solid #2ecc71;
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.25), inset 0 0 20px rgba(46, 204, 113, 0.1);
+            backdrop-filter: blur(12px);
+            padding: 36px 28px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 92%;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.9rem;
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(46, 204, 113, 0.7);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #a3c9b1;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* Countdown Box */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            border-radius: 10px;
+            padding: 10px 14px;
+            min-width: 68px;
+        }
+
+        .time-box span {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: #2ecc71;
+        }
+
+        .time-box small {
+            font-size: 0.7rem;
+            color: #88a894;
+            text-transform: uppercase;
+        }
+
+        .pitch {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #d8ece0;
+            margin-bottom: 22px;
+        }
+
+        .question {
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: #ffffff;
+            margin-bottom: 26px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 26px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #2ecc71, #1e8449);
+            color: #050a07;
+            box-shadow: 0 0 18px rgba(46, 204, 113, 0.5);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 25px rgba(46, 204, 113, 0.8);
+        }
+
+        #noBtn {
+            background: #1c2822;
+            color: #88a894;
+            border: 1px solid #3b5245;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .ticket-box {
+            margin-top: 20px;
+            padding: 16px;
+            border: 1px dashed #2ecc71;
+            border-radius: 12px;
+            background: rgba(46, 204, 113, 0.08);
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <!-- Invite Card -->
+    <div class="card" id="inviteCard">
+        <div class="badge">CHRISTMAS MISSION • DEC 25</div>
+        <h1>AVENGERS: DOOMSDAY</h1>
+        <div class="subtitle">Official Sibling Co-Op Summons for [Kittu And Gudiya]</div>
+
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span id="days">00</span><small>Days</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Hrs</small></div>
+            <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
+            <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
+        </div>
+
+        <p class="pitch">
+            Doctor Doom is collapsing the multiverse, and there is no better way to spend Christmas Day than watching it in theaters together. 
+            Popcorn & cold drinks are on me—all you have to do is show up!
+        </p>
+
+        <div class="question">Will you join me on Dec 25 for Doomsday?</div>
+
+        <div class="btn-group">
+            <button id="yesBtn">ASSEMBLE! 🛡️</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- Confirmation Card -->
+    <div class="card hidden" id="confirmCard">
+        <div class="badge">MISSION ACCEPTED</div>
+        <h1>BEST SISTER EVER!</h1>
+        <p class="pitch" style="margin-top: 12px;">
+            Doom doesn't stand a chance. Get ready for an epic Christmas movie day!
+        </p>
+        <div class="ticket-box">
+            <strong>🎬 Movie:</strong> Avengers: Doomsday (3D / IMAX)<br>
+            <strong>📅 Date:</strong> Friday, December 25, 2026<br>
+            <strong>🍿 Snacks:</strong> Large Popcorn + Drinks (My Treat)<br>
+            <strong>📍 Partner:</strong> Your Favorite Sibling
+        </div>
+    </div>
+
+    <script>
+        // Floating green energy particles
+        const particlesContainer = document.getElementById('particles');
+        function createParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const size = Math.random() * 5 + 2 + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            particlesContainer.appendChild(p);
+            setTimeout(() => p.remove(), 7000);
+        }
+        setInterval(createParticle, 250);
+
+        // Live Countdown to December 25, 2026
+        const showDate = new Date("December 25, 2026 09:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = showDate - now;
+            if (diff > 0) {
+                document.getElementById('days').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById('hours').innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                document.getElementById('mins').innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+                document.getElementById('secs').innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+            }
+        }, 1000);
+
+        // Dodging "No" Button
+        const noBtn = document.getElementById('noBtn');
+        function dodge() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(20, x) + 'px';
+            noBtn.style.top = Math.max(20, y) + 'px';
+        }
+        noBtn.addEventListener('mouseover', dodge);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            dodge();
+        });
+
+        // "Assemble" Button Click
+        document.getElementById('yesBtn').addEventListener('click', () => {
+            document.getElementById('inviteCard').classList.add('hidden');
+            document.getElementById('confirmCard').classList.remove('hidden');
+            for (let i = 0; i < 35; i++) {
+                setTimeout(createParticle, i * 40);
+            }
+        });
+    </script>
+</body>
+</html>
